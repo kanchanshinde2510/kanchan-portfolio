@@ -140,6 +140,29 @@ section{padding:34px 0}
   .migration-meta{justify-content:center}
 }
 </style>
+
+<style>
+/* Section 05 alignment only */
+.single-architecture{width:100%;box-sizing:border-box;padding:26px 28px}
+.single-architecture .migration-only{width:100%;box-sizing:border-box;margin:22px 0 0;padding:30px 28px;min-height:0}
+.single-architecture .migration-only h3{font-size:21px;margin:0 0 28px;color:#0b356d}
+.single-architecture .migration-flow{width:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(100px,1fr) auto minmax(100px,1fr) auto minmax(100px,1fr) auto minmax(100px,1fr) auto minmax(100px,1fr);align-items:center;gap:14px;margin:0}
+.single-architecture .flow-box{width:100%;min-width:0;max-width:none;height:112px;box-sizing:border-box;border:1.5px solid #8ab3ff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px;text-align:center;background:#fff}
+.single-architecture .flow-box .flow-icon{font-size:26px;line-height:1;color:#1769e8}
+.single-architecture .flow-box b{font-size:13px;line-height:1.3;color:#071633}
+.single-architecture .arrow{font-size:22px;color:#1769e8;font-weight:800;text-align:center}
+.single-architecture .migration-meta{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:24px}
+.single-architecture .migration-meta span{border:1px solid #cbdcf7;border-radius:9px;padding:10px 18px;color:#0b356d;font-size:12px;background:#fff}
+@media(max-width:900px){.single-architecture .migration-flow{grid-template-columns:repeat(5,minmax(85px,1fr));gap:8px}.single-architecture .arrow{font-size:18px}.single-architecture .flow-box{height:100px}.single-architecture .flow-box b{font-size:11px}}
+@media(max-width:650px){.single-architecture{padding:20px}.single-architecture .migration-only{padding:22px 16px}.single-architecture .migration-flow{display:flex;flex-wrap:wrap;justify-content:center}.single-architecture .flow-box{width:125px;flex:0 0 125px}.single-architecture .migration-meta{flex-direction:column;gap:10px}}
+
+/* Final fix: keep the HDFC/records info row completely below the migration boxes */
+.single-architecture .migration-only{overflow:hidden}
+.single-architecture .migration-flow{position:relative;z-index:1;margin-bottom:0;padding-bottom:0}
+.single-architecture .migration-meta{position:relative;z-index:2;clear:both;display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;margin:30px auto 4px!important;width:100%;box-sizing:border-box}
+.single-architecture .migration-meta span{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap;min-height:42px}
+@media(max-width:650px){.single-architecture .migration-meta{margin-top:22px!important}.single-architecture .migration-meta span{white-space:normal;width:min(100%,300px)}}
+</style>
 </head>
 <body>
 <nav class="nav"><div class="wrap navin"><div class="brand">Kanchan <span>Shinde</span></div><div class="links"><a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#skills">Certifications</a><a href="#contact">Contact</a></div></div></nav>
@@ -207,41 +230,49 @@ section{padding:34px 0}
 </div></div></section>
 
 <section><div class="wrap">
-<div class="architecture-panel">
+<div class="architecture-panel single-architecture">
   <div class="kicker">05 · <span>Solution &amp; Migration Architecture</span></div>
-  <div class="architecture-grid">
-    <div class="arch-card">
-      <h3>CRM → Third-Party Order Integration</h3>
-      <div class="visual-flow">
-        <div class="flow-box"><div class="flow-icon crm-icon">◆</div><b>CRM</b></div>
-        <span class="arrow">→</span>
-        <div class="flow-box wide"><div class="flow-icon">➤</div><b>Power Automate</b></div>
-        <span class="arrow">→</span>
-        <div class="flow-box"><div class="flow-icon globe">◉</div><b>Third-Party<br>System</b></div>
+
+  <div class="arch-card migration-only">
+    <h3>Large-Scale Data Migration</h3>
+
+    <div class="migration-flow">
+      <div class="flow-box">
+        <div class="flow-icon">◆</div>
+        <b>Amazon<br>Redshift</b>
       </div>
-      <p>Orders move from Dynamics 365 to an external system through Power Automate, with API communication, response processing, validation and CRM updates.</p>
+      <span class="arrow">→</span>
+
+      <div class="flow-box">
+        <div class="flow-icon">▤</div>
+        <b>Staging<br>SQL Server</b>
+      </div>
+      <span class="arrow">→</span>
+
+      <div class="flow-box">
+        <div class="flow-icon">✓</div>
+        <b>Validation</b>
+      </div>
+      <span class="arrow">→</span>
+
+      <div class="flow-box">
+        <div class="flow-icon">▤</div>
+        <b>SSIS</b>
+      </div>
+      <span class="arrow">→</span>
+
+      <div class="flow-box">
+        <div class="flow-icon">➤</div>
+        <b>D365 CRM</b>
+      </div>
     </div>
-    <div class="arch-card">
-      <h3>Large-Scale Data Migration</h3>
-      <div class="migration-flow">
-        <div class="flow-box small"><div class="flow-icon">◆</div><b>Amazon<br>Redshift</b></div>
-        <span class="arrow">→</span>
-        <div class="flow-box small"><div class="flow-icon">▤</div><b>Staging<br>SQL Server</b></div>
-        <span class="arrow">→</span>
-        <div class="flow-box small"><div class="flow-icon">✓</div><b>Validation</b></div>
-        <span class="arrow">→</span>
-        <div class="flow-box small"><div class="flow-icon">▤</div><b>SSIS</b></div>
-        <span class="arrow">→</span>
-        <div class="flow-box small"><div class="flow-icon">➤</div><b>D365 CRM</b></div>
-      </div>
-      <div class="migration-meta">
-        <span>👥 <b>HDFC AMC</b> – Five main entities</span>
-        <span>▤ <b>3+ Crore Records</b></span>
-      </div>
+
+    <div class="migration-meta">
+      <span>👥 <b>HDFC AMC</b> – Five main entities</span>
+      <span>▤ <b>3+ Crore Records</b></span>
     </div>
   </div>
 </div></div></section>
-
 <section class="contact" id="contact"><div class="wrap contactin"><div><h3>Let's Connect</h3><p>Open to Dynamics 365 CRM, Power Platform, migration, integration and technical consulting opportunities.</p></div><div><a class="btn linkedin" href="https://www.linkedin.com/in/kanchan-shinde-b2988a137/" target="_blank">Connect on LinkedIn</a> <button class="btn email" onclick="copyEmail()">✉ Email Me</button></div></div></section>
 <div id="toast" class="toast">✓ Email copied!</div><footer>© 2026 Kanchan Shinde · D365 CRM Senior Technical Consultant</footer>
 <script>
